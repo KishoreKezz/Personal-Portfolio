@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --hover-bg: #E8E8E8;
+  --background: #f4f3ef;
+  --foreground: #0d0d0d;
+  --card: #ebe7e3;
+  --card-foreground: #0d0d0d;
+  --primary: #0d0d0d;
+  --primary-foreground: #f4f3ef;
+  --secondary: #e8e7e3;
+  --secondary-foreground: #0d0d0d;
+  --muted: #d4d3cf;
+  --muted-foreground: #6b6a66;
+  --accent: #1a1a1a;
+  --accent-foreground: #f4f3ef;
+  --border: #d0cfc9;
+  --ring: #0d0d0d;
+  --radius: 0px;
+}
+
+.dark {
+  --hover-bg: #1c1c1c;
+  --background: #080808;
+  --foreground: #f0efe9;
+  --card: #111110;
+  --card-foreground: #f0efe9;
+  --primary: #f0efe9;
+  --primary-foreground: #080808;
+  --secondary: #1c1c1a;
+  --secondary-foreground: #f0efe9;
+  --muted: #252522;
+  --muted-foreground: #8a8980;
+  --accent: #e8e7e1;
+  --accent-foreground: #080808;
+  --border: #252522;
+  --ring: #f0efe9;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.font-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Hide scrollbar by default */
+::-webkit-scrollbar {
+  width: 4px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 2px;
+}
+body:hover::-webkit-scrollbar-thumb {
+  opacity: 1;
+}
+
+/* Scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* Menu overlay transition */
+.menu-overlay {
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pulsing status dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .chain-sub { display: block !important; }
+}
+
+/* Skills category rows — collapse on mobile */
+@media (max-width: 640px) {
+  .skills-row {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+/* Footer right-align only on desktop */
+@media (max-width: 640px) {
+  .footer-copy { text-align: left !important; }
+  .footer-grid { gap: 36px !important; }
+}
+
+/* ── Global hover interaction system ─────────────────────────────── */
+
+/* Button lift — applied to Hero CTAs and any btn-lift element */
+.btn-lift {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              color 0.25s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Navbar interactive items */
+.nav-item-hover {
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  border-radius: 0;
+}
+.nav-item-hover:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Hero photo — subtle scale on hover */
+.hero-photo-wrap {
+  overflow: hidden;
+}
+.hero-photo-wrap img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.hero-photo-wrap:hover img {
+  transform: scale(1.012);
+}
+
+/* Focus ring — keyboard accessibility */
+:focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+/* Reduce motion — disable transforms, keep color feedback */
+@media (prefers-reduced-motion: reduce) {
+  .btn-lift:hover,
+  .hero-photo-wrap:hover img {
+    transform: none !important;
+  }
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cursor-follower gradient on hero */
+.hero-gradient {
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 100%);
+}
+
+.dark .hero-gradient {
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 100%);
+}
