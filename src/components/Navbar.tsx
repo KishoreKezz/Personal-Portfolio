@@ -1,0 +1,167 @@
+import { useState, useEffect } from 'react';
+
+interface NavbarProps {
+  isDark: boolean;
+  toggleTheme: () => void;
+}
+
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'ML Lab', href: '#mllab' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)]'
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+          {/* Logo */}
+          <a
+            href="#"
+            className="font-mono text-sm tracking-[0.2em] uppercase text-[var(--foreground)] hover:text-[var(--muted-foreground)] transition-colors duration-300"
+          >
+            KISHORE V
+          </a>
+
+          {/* Desktop right */}
+          <div className="flex items-center gap-6">
+            {/* Theme toggle */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="nav-item-hover w-9 h-9 flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            >
+              {isDark ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              )}
+            </button>
+
+            {/* Resume link */}
+            <a
+              href="/Kishore_V_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:block font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors duration-300"
+            >
+              Resume
+            </a>
+
+            {/* Menu button */}
+            <button
+              onClick={() => setMenuOpen(true)}
+              className="nav-item-hover font-mono text-xs tracking-[0.18em] uppercase text-[var(--foreground)] hover:text-[var(--muted-foreground)] flex items-center gap-2 px-2 py-1"
+            >
+              <span className="hidden md:block">Menu</span>
+              <span className="w-5 flex flex-col gap-[5px]">
+                <span className="block h-px bg-current w-full transition-all duration-300" />
+                <span className="block h-px bg-current w-3/4 transition-all duration-300" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-screen menu overlay */}
+      <div
+        className={`menu-overlay fixed inset-0 z-[100] bg-[var(--foreground)] ${
+          menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+        }`}
+      >
+        <div className="h-full flex flex-col">
+          {/* Menu header */}
+          <div className="flex items-center justify-between px-6 md:px-12 h-16">
+            <span className="font-mono text-sm tracking-[0.2em] uppercase text-[var(--background)]">
+              KISHORE V
+            </span>
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--background)] opacity-60 hover:opacity-100 transition-opacity duration-300 flex items-center gap-2"
+            >
+              Close
+              <span className="w-5 flex flex-col gap-[5px]">
+                <span className="block h-px bg-current w-full rotate-45 translate-y-[4px] transition-all duration-300" />
+                <span className="block h-px bg-current w-full -rotate-45 -translate-y-[3.5px] transition-all duration-300" />
+              </span>
+            </button>
+          </div>
+
+          {/* Nav links */}
+          <nav className="flex-1 flex flex-col justify-center px-6 md:px-12">
+            {navLinks.map((link, i) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="group flex items-baseline gap-6 py-4 border-b border-[var(--background)]/10 last:border-b-0"
+              >
+                <span className="font-mono text-xs text-[var(--background)]/30 w-6">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="font-serif italic text-4xl md:text-6xl text-[var(--background)] group-hover:translate-x-3 transition-transform duration-400 leading-none">
+                  {link.label}
+                </span>
+              </a>
+            ))}
+          </nav>
+
+          {/* Menu footer */}
+          <div className="px-6 md:px-12 pb-10 flex items-center justify-between">
+            <a
+              href="/Kishore_V_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--background)] opacity-50 hover:opacity-100 transition-opacity duration-300"
+            >
+              Resume ↗
+            </a>
+            <span className="font-mono text-xs text-[var(--background)]/30 tracking-wider">
+              Chennai, India
+            </span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
