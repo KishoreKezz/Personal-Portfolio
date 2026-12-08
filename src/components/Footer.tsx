@@ -42,11 +42,11 @@ function FooterLink({ label, href, external = true }: { label: string; href: str
         transition: 'color 0.25s ease, background 0.25s ease, transform 0.25s ease',
       }}
     >
-      <Mono style={{ fontSize: '11px', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+      <Mono style={{ fontSize: '12px', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
         {label}
       </Mono>
       <span style={{
-        fontSize: '11px',
+        fontSize: '12px',
         opacity: hov ? 1 : 0,
         transform: hov ? 'translateX(0)' : 'translateX(-4px)',
         transition: 'opacity 0.25s ease, transform 0.25s ease',
@@ -68,7 +68,7 @@ export default function Footer() {
       <section id="contact" style={{ borderBottom: '1px solid var(--border)' }}>
         <div
           ref={contactRef}
-          style={{ maxWidth: '1400px', margin: '0 auto', padding: '140px 48px 112px' }}
+          className="section-pad"
         >
           {/* Section marker */}
           <div style={{
@@ -78,9 +78,9 @@ export default function Footer() {
             transform: contactVisible ? 'translateY(0)' : 'translateY(14px)',
             transition: 'opacity 0.7s ease, transform 0.7s ease',
           }}>
-            <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em' }}>09</Mono>
+            <Mono style={{ fontSize: '12px', color: 'var(--signal)', letterSpacing: '0.2em' }}>08</Mono>
             <span style={{ height: '1px', width: '32px', background: 'var(--border)' }} />
-            <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+            <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
               Contact
             </Mono>
           </div>
@@ -110,7 +110,7 @@ export default function Footer() {
               color: 'var(--muted-foreground)',
               maxWidth: '480px',
             }}>
-              I'm always interested in exploring difficult problems, building useful systems, and learning something new.
+              I'm always interested in exploring difficult problems, building useful systems and learning something new.
             </p>
           </div>
 
@@ -143,7 +143,7 @@ export default function Footer() {
                 color: mailHov ? 'var(--background)' : 'var(--foreground)',
                 transition: 'color 0.3s ease',
               }}>
-                Mail Me
+                Email Me
               </Mono>
               <span style={{
                 fontSize: '18px',
@@ -163,16 +163,16 @@ export default function Footer() {
       <footer>
         <div
           ref={footerRef}
+          className="section-pad"
           style={{
-            maxWidth: '1400px', margin: '0 auto',
-            padding: '56px 48px 64px',
+            paddingTop: '56px', paddingBottom: '64px',
             opacity: footerVisible ? 1 : 0,
             transition: 'opacity 0.8s ease',
           }}
         >
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))',
             gap: '48px',
             alignItems: 'end',
           }}
@@ -191,28 +191,28 @@ export default function Footer() {
                 Kishore V
               </Mono>
               <p style={{
-                fontSize: '12px',
+                fontSize: '16px',
                 lineHeight: 1.65,
                 color: 'var(--muted-foreground)',
                 maxWidth: '280px',
                 fontStyle: 'italic',
                 fontFamily: "'Instrument Serif', Georgia, serif",
               }}>
-                "I build systems that make information useful."
+                "Curious enough to question it. Committed enough to build it."
               </p>
             </div>
 
             {/* Links */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <FooterLink label="GitHub"   href="https://github.com/KishoreKezz"                       external={true} />
-              <FooterLink label="LinkedIn" href="https://www.linkedin.com/in/kishore-v-838362381"      external={true} />
+              <FooterLink label="LinkedIn" href="https://www.linkedin.com/in/kishore-v-ml"      external={true} />
               <FooterLink label="Email"    href="mailto:kish2008.orev@gmail.com"                       external={false} />
             </div>
 
             {/* Copyright */}
             <div style={{ textAlign: 'right' }} className="footer-copy">
               <Mono style={{
-                fontSize: '10px',
+                fontSize: '12px',
                 letterSpacing: '0.14em',
                 color: 'var(--muted-foreground)',
                 display: 'block',
@@ -221,10 +221,9 @@ export default function Footer() {
                 © {new Date().getFullYear()} Kishore V
               </Mono>
               <Mono style={{
-                fontSize: '10px',
+                fontSize: '12px',
                 letterSpacing: '0.1em',
                 color: 'var(--muted-foreground)',
-                opacity: 0.5,
               }}>
                 Chennai, India
               </Mono>

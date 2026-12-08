@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import Disclosure from './Disclosure';
 
 const chain = [
   { label: 'Solved Mirror',           sub: 'Company',                        root: true  },
-  { label: 'Deep Search Engineering', sub: 'Core discipline',                root: false },
+  { label: 'Deepsearch Engineering', sub: 'Core discipline',                root: false },
   { label: 'RAG Systems',             sub: 'Retrieval-Augmented Generation', root: false },
   { label: 'Embedding Models',        sub: 'Semantic representation',        root: false },
   { label: 'Retrieval',               sub: 'Query-time relevance',           root: false },
@@ -38,69 +39,64 @@ export default function Experience() {
       style={{ borderBottom: '1px solid var(--border)' }}
     >
       <div
+        className="section-pad"
         style={{
-          maxWidth: '1400px',
-          margin: '0 auto',
-          padding: '96px 48px',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(24px)',
           transition: 'opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1)',
         }}
       >
         {/* ── Section marker ── */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '80px' }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em' }}>
-            04
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--signal)', letterSpacing: '0.2em' }}>
+            02
           </span>
           <span style={{ height: '1px', width: '32px', background: 'var(--border)' }} />
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
             Experience
           </span>
         </div>
 
         {/* ── Header row ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '48px', marginBottom: '80px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap: '32px', alignItems: 'end', marginBottom: '32px' }}>
           <div>
-            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', marginBottom: '20px' }}>
-              June 2026 — Present
+            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', marginBottom: '20px' }}>
+              July 2026 — Present
             </p>
 
             <h2 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: 'italic', fontSize: 'clamp(2.8rem, 6vw, 5rem)', lineHeight: 0.95, color: 'var(--foreground)', marginBottom: '16px' }}>
               Solved Mirror
             </h2>
 
-            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', letterSpacing: '0.14em', color: 'var(--muted-foreground)', marginBottom: '40px' }}>
-              Deep Search Engineer Intern
+            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', letterSpacing: '0.14em', color: 'var(--muted-foreground)', marginBottom: '24px' }}>
+              Deepsearch Intern
             </p>
 
-            <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '6px', border: '1px solid var(--border)', padding: '16px 20px', marginBottom: '40px' }}>
+            <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '6px', border: '1px solid var(--border)', padding: '16px 20px' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{
                   width: '6px', height: '6px', borderRadius: '50%',
                   background: 'var(--foreground)',
                   animation: 'pulse-dot 2.4s ease-in-out infinite',
                 }} />
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--foreground)' }}>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--foreground)' }}>
                   Active
                 </span>
               </span>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', letterSpacing: '0.12em', color: 'var(--muted-foreground)' }}>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.12em', color: 'var(--muted-foreground)' }}>
                 Internship · Remote
               </span>
             </div>
+          </div>
 
             <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--muted-foreground)', maxWidth: '520px' }}>
-              Working inside Solved Mirror's deep search infrastructure — building the systems that let AI agents find, surface, and retain knowledge over time. The work sits at the intersection of retrieval engineering, embedding pipelines, and long-term memory for language models.
+              Working inside Solved Mirror's deepsearch infrastructure — building the systems that let AI agents find, surface and retain knowledge over time. The work sits at the intersection of retrieval engineering, embedding pipelines and long-term memory for language models.
             </p>
-          </div>
         </div>
 
-        {/* ── Engineering chain ── */}
-        <div style={{ marginBottom: '64px' }}>
-          <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', marginBottom: '32px' }}>
-            Engineering scope
-          </p>
-
+        <Disclosure title="Engineering scope" hint="7 areas, and what the internship builds">
+{/* ── Engineering chain ── */}
+        <div style={{ marginBottom: '24px' }}>
           <div>
             {chain.map((item, i) => (
               <ChainRow key={item.label} item={item} index={i} />
@@ -115,6 +111,8 @@ export default function Experience() {
             The internship is centered on building retrieval and memory primitives from the ground up — understanding the full pipeline from raw document ingestion through vector indexing to query-time retrieval. Mirror Memory is the direct output of this engineering work.
           </p>
         </div>
+</Disclosure>
+
       </div>
     </section>
   );
@@ -144,7 +142,7 @@ function ChainRow({ item, index }: { item: typeof chain[0]; index: number }) {
         borderRight: '1px solid var(--border)',
         width: '40px', flexShrink: 0,
       }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
           {String(index + 1).padStart(2, '0')}
         </span>
       </div>
@@ -179,7 +177,7 @@ function ChainRow({ item, index }: { item: typeof chain[0]; index: number }) {
           {item.label}
         </span>
         <span style={{
-          fontFamily: "'JetBrains Mono', monospace", fontSize: '11px',
+          fontFamily: "'JetBrains Mono', monospace", fontSize: '12px',
           letterSpacing: '0.12em',
           color: 'var(--muted-foreground)',
           opacity: hovered ? 1 : 0.6,

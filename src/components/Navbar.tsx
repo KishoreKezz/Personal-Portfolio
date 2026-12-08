@@ -7,12 +7,13 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'ML Lab', href: '#mllab' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { number: '01', label: 'Mirror Memory', href: '#mirror-memory' },
+  { number: '02', label: 'Experience', href: '#experience' },
+  { number: '03', label: 'ML Lab', href: '#mllab' },
+  { number: '04', label: 'Projects', href: '#projects' },
+  { number: '05', label: 'Skills', href: '#skills' },
+  { number: '07', label: 'About', href: '#about' },
+  { number: '08', label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
@@ -145,18 +146,18 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
           </div>
 
           {/* Nav links */}
-          <nav className="flex-1 flex flex-col justify-center px-6 md:px-12">
-            {navLinks.map((link, i) => (
+          <nav className="flex-1 min-h-0 overflow-y-auto flex flex-col [justify-content:safe_center] px-6 md:px-12">
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="group flex items-baseline gap-6 py-4 border-b border-[var(--background)]/10 last:border-b-0"
+                className="group flex items-baseline gap-6 py-[min(1rem,1.4vh)] border-b border-[var(--background)]/10 last:border-b-0"
               >
-                <span className="font-mono text-xs text-[var(--background)]/30 w-6">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="font-mono text-xs text-[var(--background)]/60 w-6">
+                  {link.number}
                 </span>
-                <span className="font-serif italic text-4xl md:text-6xl text-[var(--background)] group-hover:translate-x-3 transition-transform duration-400 leading-none">
+                <span className="font-serif italic text-[length:min(2.25rem,5.5vh)] md:text-[length:min(3.75rem,6.5vh)] text-[var(--background)] group-hover:translate-x-3 transition-transform duration-400 leading-none">
                   {link.label}
                 </span>
               </a>
@@ -175,7 +176,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             >
               Resume
             </button>
-            <span className="font-mono text-xs text-[var(--background)]/30 tracking-wider">
+            <span className="font-mono text-xs text-[var(--background)]/60 tracking-wider">
               Chennai, India
             </span>
           </div>

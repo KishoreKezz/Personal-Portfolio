@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Disclosure from './Disclosure';
 
 const pipeline = [
   { label: 'Documents',     detail: 'PDF · DOCX · TXT · ingestion complete'                 },
@@ -8,45 +9,26 @@ const pipeline = [
   { label: 'Embeddings',    detail: 'FastEmbed · Hugging Face · Safetensors · Candle'        },
   { label: 'Vector Storage',detail: 'Qdrant integration · completed'                         },
   { label: 'Retrieval',     detail: 'Vector-based semantic retrieval · completed'            },
-  { label: 'Context',       detail: 'Context construction · ongoing'                         },
+  { label: 'Context',       detail: 'Context construction · in progress'                         },
   { label: 'LLM',           detail: 'LLM integration · planned'                              },
   { label: 'Response',      detail: 'End-to-end RAG response · planned'                      },
 ];
 
 const implemented = [
-  'File format detection',
-  'PDF, DOCX and TXT support',
-  'Document text extraction',
-  'Batch processing',
-  'Document processing pipeline',
-  'Text cleaning',
-  'Text normalization',
-  'Whitespace cleanup',
-  'Text chunking',
-  'Configurable chunk sizes',
-  'Chunk overlap',
+  'Document ingestion: PDF, DOCX and TXT, with batch processing',
+  'Text processing: cleaning, normalization and configurable, overlapping chunks',
+  'Embeddings: fine-tuned model, FastEmbed and Hugging Face providers, Safetensors',
+  'Storage and retrieval: Qdrant vector storage and semantic search',
+  'Memory management',
   'Automated tests for core processing modules',
-  'Fine-tuned embedding model',
-  'Embedding provider integration',
-  'Runtime embedding inference',
-  'Safetensors model format',
-  'Candle-based Rust inference work',
-  'FastEmbed integration',
-  'Hugging Face model support',
-  'Provider-based embedding integration',
-  'Qdrant integration',
-  'Vector storage functionality',
-  'Vector-based semantic retrieval',
-  'Retrieval functionality using the vector database',
-  'Memory management functionality',
 ];
 
 const planned = [
-  'Context construction',
+  'Context construction (in progress)',
   'LLM integration',
   'End-to-end response generation',
   'Self-contained executable or distribution',
-  'Bundled runtime without separate Rust, Cargo, Docker or Qdrant installation',
+  'Bundled runtime, with no separate Rust, Cargo, Docker or Qdrant installation',
 ];
 
 function useReveal(threshold = 0.06) {
@@ -106,7 +88,7 @@ function PipelineStep({
         }}>
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '10px',
+            fontSize: '12px',
             color: lit ? 'var(--background)' : 'var(--muted-foreground)',
             transition: 'color 0.4s ease',
           }}>
@@ -128,10 +110,10 @@ function PipelineStep({
           </span>
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '10px',
+            fontSize: '12px',
             letterSpacing: '0.12em',
             color: 'var(--muted-foreground)',
-            opacity: lit ? 0.8 : 0.4,
+            opacity: lit ? 1 : 0.8,
             transition: 'opacity 0.4s ease',
           }}>
             {step.detail}
@@ -181,7 +163,7 @@ function StatusRow({ text, isPlanned }: { text: string; isPlanned: boolean }) {
     >
       <span style={{
         fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '11px',
+        fontSize: '12px',
         color: 'var(--muted-foreground)',
         marginTop: '2px', flexShrink: 0,
         transform: hovered ? 'translateX(2px)' : 'translateX(0)',
@@ -228,33 +210,34 @@ export default function MirrorMemory() {
 
   return (
     <section
-      id="projects"
+      id="mirror-memory"
       ref={sectionRef}
       style={{ borderBottom: '1px solid var(--border)' }}
     >
-      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '96px 48px' }}>
+      <div className="section-pad">
 
         {/* ── Section marker ── */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '80px', ...fadeIn(0) }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em' }}>05</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', ...fadeIn(0) }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--signal)', letterSpacing: '0.2em' }}>01</span>
           <span style={{ height: '1px', width: '32px', background: 'var(--border)' }} />
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Flagship Project</span>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Flagship Project</span>
         </div>
 
         {/* ── Title block ── */}
-        <div style={{ marginBottom: '80px', ...fadeIn(0.05) }}>
+        <div className="split" style={{ marginBottom: '32px', ...fadeIn(0.05) }}>
+          <div>
           {/* Dev status badge */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             border: '1px solid var(--border)', padding: '8px 16px',
-            marginBottom: '32px',
+            marginBottom: '20px',
           }}>
             <span style={{
               width: '6px', height: '6px', borderRadius: '50%',
               background: 'var(--muted-foreground)',
               animation: 'pulse-dot 2.4s ease-in-out infinite',
             }} />
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
               Currently Under Development
             </span>
           </div>
@@ -264,10 +247,11 @@ export default function MirrorMemory() {
             fontSize: 'clamp(3rem, 8vw, 7rem)',
             lineHeight: 0.92, letterSpacing: '-0.01em',
             color: 'var(--foreground)',
-            marginBottom: '24px',
+            marginBottom: 0,
           }}>
             Mirror<br /><span style={{ fontStyle: 'italic' }}>Memory</span>
           </h2>
+          </div>
 
           <p style={{ fontSize: '18px', lineHeight: 1.65, color: 'var(--muted-foreground)', maxWidth: '480px', fontWeight: 300 }}>
             Mirror Memory is a high-performance Rust library for Retrieval-Augmented Generation (RAG) and long-term AI agent memory. It is designed to provide reusable memory infrastructure that applications and AI models can use to store, organize and retrieve information.
@@ -275,7 +259,7 @@ export default function MirrorMemory() {
         </div>
 
         {/* ── Meta tags ── */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0', marginBottom: '80px', borderTop: '1px solid var(--border)', ...fadeIn(0.1) }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0', marginBottom: '32px', borderTop: '1px solid var(--border)', ...fadeIn(0.1) }}>
           {[
             { k: 'Language',     v: 'Rust'         },
             { k: 'Inference',    v: 'Candle'        },
@@ -287,22 +271,16 @@ export default function MirrorMemory() {
               borderRight: '1px solid var(--border)',
               borderBottom: '1px solid var(--border)',
             }}>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>{k}</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>{k}</span>
               <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: 'var(--foreground)' }}>{v}</span>
             </div>
           ))}
         </div>
 
-        {/* ── Pipeline + Status split ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '64px' }}>
-
-          {/* Pipeline */}
+          <Disclosure title="Data flow" hint="10 steps, documents to response">
+{/* Pipeline */}
           <div ref={pipelineRef} style={{ opacity: pipelineVisible ? 1 : 0, transition: 'opacity 0.6s ease' }}>
-            <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', marginBottom: '32px' }}>
-              Data flow
-            </p>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0 48px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '0 48px' }}>
               {pipeline.map((step, i) => (
                 <PipelineStep
                   key={step.label}
@@ -315,11 +293,13 @@ export default function MirrorMemory() {
               ))}
             </div>
           </div>
+</Disclosure>
 
-          {/* Status columns */}
+<Disclosure title="Progress so far" hint="What is implemented and what is planned">
+{/* Status columns */}
           <div ref={statusRef} style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
             gap: '0',
             border: '1px solid var(--border)',
             opacity: statusVisible ? 1 : 0,
@@ -331,7 +311,7 @@ export default function MirrorMemory() {
             <div style={{ padding: '36px 32px', borderRight: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '28px' }}>
                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--foreground)', flexShrink: 0 }} />
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--foreground)' }}>Implemented</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--foreground)' }}>Implemented</span>
               </div>
               <ul style={{ margin: 0, padding: 0 }}>
                 {implemented.map(t => <StatusRow key={t} text={t} isPlanned={false} />)}
@@ -342,22 +322,22 @@ export default function MirrorMemory() {
             <div style={{ padding: '36px 32px', background: 'var(--secondary)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '28px' }}>
                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', border: '1px solid var(--muted-foreground)', flexShrink: 0 }} />
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>Planned</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>Planned</span>
               </div>
               <ul style={{ margin: 0, padding: 0 }}>
                 {planned.map(t => <StatusRow key={t} text={t} isPlanned={true} />)}
               </ul>
             </div>
           </div>
-        </div>
 
         {/* ── Closing note ── */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', maxWidth: '560px', marginTop: '56px', ...fadeIn(0.15) }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', maxWidth: '560px', marginTop: '24px', ...fadeIn(0.15) }}>
           <span style={{ width: '1px', minHeight: '48px', background: 'var(--border)', flexShrink: 0, marginTop: '4px' }} />
           <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'var(--muted-foreground)' }}>
-            Mirror Memory has evolved from its initial document-processing foundation into a more complete memory infrastructure. Its development now covers document ingestion, text processing, embedding provider integration, vector storage through Qdrant, semantic retrieval and memory management. The project is progressing towards a self-contained executable or distribution that packages the required runtime components so developers do not need to install Rust, Cargo, Docker or Qdrant separately.
+            Mirror Memory has evolved from its initial document-processing foundation into a more complete memory infrastructure. Its development now covers document ingestion, text processing, embedding provider integration, vector storage through Qdrant, semantic retrieval and memory management. The project is progressing toward a self-contained executable or distribution that packages the required runtime components so developers do not need to install Rust, Cargo, Docker or Qdrant separately.
           </p>
         </div>
+</Disclosure>
 
       </div>
     </section>

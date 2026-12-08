@@ -4,14 +4,15 @@ A cinematic, editorial portfolio for **Kishore V**, a B.Tech Information Technol
 
 ## Highlights
 
-- Responsive, monochrome interface with light and dark themes
+- Responsive, near-monochrome interface with one accent colour and saved light/dark themes
+- Interactive cover with in-browser keyword search over the portfolio
 - Editorial typography using Instrument Serif, Inter, and JetBrains Mono
 - Accessible focus states and reduced-motion support
 - Restrained scroll reveals and consistent interactive feedback
 - Local interactive preview demonstrating Mirror Memory's ingestion concepts
 - Downloadable resume and direct contact links
 
-> Mirror Memory is under development. Document ingestion and embedding work are represented separately from planned vector storage, retrieval, context construction, LLM integration, and the complete RAG workflow.
+> Mirror Memory is under development. Document ingestion, embeddings, vector storage, retrieval and memory management are implemented. Context construction, LLM integration and the end-to-end RAG workflow are not yet complete.
 
 ## Technology
 
@@ -67,5 +68,5 @@ public/
 ## Contact
 
 - [GitHub](https://github.com/KishoreKezz)
-- [LinkedIn](https://www.linkedin.com/in/kishore-v-838362381)
+- [LinkedIn](https://www.linkedin.com/in/kishore-v-ml)
 - [Email](mailto:kish2008.orev@gmail.com)

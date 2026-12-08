@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import Disclosure from './Disclosure';
 
 // ── deterministic local processing ──────────────────────────────────────────
 
@@ -43,7 +44,7 @@ type IngestStage = typeof INGEST_STAGES[number];
 const STAGE_DELAY = 420; // ms per stage
 
 const PLACEHOLDER_TEXT =
-  'Mirror Memory is a Rust library for RAG and long-term agent memory. It extracts text from PDF, DOCX and TXT files, cleans and chunks the content, then runs it through a fine-tuned embedding model. The resulting vectors will be stored and retrieved at query time.';
+  'Mirror Memory is a Rust library for RAG and long-term agent memory. It extracts text from PDF, DOCX and TXT files, cleans and chunks the content, then runs it through a fine-tuned embedding model. The resulting vectors are stored in Qdrant and retrieved at query time.';
 
 // ── sub-components ───────────────────────────────────────────────────────────
 
@@ -70,7 +71,7 @@ function PipelineBar({ activeIndex }: { activeIndex: number }) {
               transition: 'all 0.35s cubic-bezier(0.4,0,0.2,1)',
             }}>
               <Mono style={{
-                fontSize: '10px', letterSpacing: '0.16em',
+                fontSize: '12px', letterSpacing: '0.16em',
                 color: active ? 'var(--background)' : lit ? 'var(--foreground)' : 'var(--muted-foreground)',
                 transition: 'color 0.35s ease',
               }}>
@@ -110,10 +111,10 @@ function ChunkCard({ chunk, highlight, matched }: { chunk: Chunk; highlight: boo
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-        <Mono style={{ fontSize: '9px', letterSpacing: '0.18em', color: 'var(--muted-foreground)', textTransform: 'uppercase' }}>
+        <Mono style={{ fontSize: '12px', letterSpacing: '0.18em', color: 'var(--muted-foreground)', textTransform: 'uppercase' }}>
           CHUNK {String(chunk.index + 1).padStart(2, '0')}
         </Mono>
-        <Mono style={{ fontSize: '9px', color: 'var(--muted-foreground)' }}>
+        <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>
           {chunk.text.length}c
         </Mono>
       </div>
@@ -131,7 +132,7 @@ function ChunkCard({ chunk, highlight, matched }: { chunk: Chunk; highlight: boo
         <div style={{ marginTop: '8px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
           {matched.map(m => (
             <Mono key={m} style={{
-              fontSize: '9px', letterSpacing: '0.1em',
+              fontSize: '12px', letterSpacing: '0.1em',
               border: '1px solid var(--border)',
               padding: '2px 6px', color: 'var(--muted-foreground)',
             }}>
@@ -205,8 +206,8 @@ export default function MirrorMemoryDemo() {
 
     setTimeout(() => {
       setIngestStage(4);
-      log('› Embedding model: fine-tuned · Safetensors');
-      log('› Running inference via Candle...');
+      log('› Embedding: simulated in this preview');
+      log('› No model runs in your browser');
     }, STAGE_DELAY * 4);
 
     setTimeout(() => {
@@ -221,7 +222,7 @@ export default function MirrorMemoryDemo() {
         const next = [...prev, ...ch].map((c, i) => ({ ...c, index: i }));
         return next;
       });
-      log(`› Stored. Memory bank: ready.`);
+      log(`› Stored in this page's memory only.`);
       setIsIngesting(false);
       setIngestStage(-1);
       setInputText('');
@@ -262,15 +263,15 @@ export default function MirrorMemoryDemo() {
     <section style={{ borderBottom: '1px solid var(--border)' }}>
       <div
         ref={sectionRef}
+        className="section-pad"
         style={{
-          maxWidth: '1400px', margin: '0 auto', padding: '80px 48px',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(20px)',
           transition: 'opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1)',
         }}
       >
         {/* ── Header ── */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '48px' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
               <div style={{
@@ -278,11 +279,11 @@ export default function MirrorMemoryDemo() {
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
               }}>
                 <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--muted-foreground)' }} />
-                <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
+                <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
                   Interactive Preview
                 </Mono>
               </div>
-              <Mono style={{ fontSize: '10px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
+              <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
                 · local · no backend · demo only
               </Mono>
             </div>
@@ -298,7 +299,7 @@ export default function MirrorMemoryDemo() {
             <button onClick={handleClear} style={{
               background: 'none', border: '1px solid var(--border)',
               padding: '8px 16px', cursor: 'pointer',
-              fontFamily: "'JetBrains Mono', monospace", fontSize: '10px',
+              fontFamily: "'JetBrains Mono', monospace", fontSize: '12px',
               letterSpacing: '0.16em', textTransform: 'uppercase',
               color: 'var(--muted-foreground)',
               transition: 'border-color 0.2s, color 0.2s',
@@ -317,12 +318,13 @@ export default function MirrorMemoryDemo() {
           )}
         </div>
 
-        {/* ── Main grid ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1px', background: 'var(--border)' }}>
+        <Disclosure title="Open the interactive demo" hint="Ingest, store and retrieve in your browser">
+{/* ── Main grid ── */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1px', background: 'var(--border)' }}>
 
           {/* ── Panel 1: INGEST ── */}
           <div style={{ background: 'var(--background)', padding: '32px' }}>
-            <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px' }}>
+            <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px' }}>
               01 · Ingest
             </Mono>
 
@@ -353,7 +355,7 @@ export default function MirrorMemoryDemo() {
                   background: isIngesting ? 'var(--muted)' : 'var(--foreground)',
                   color: isIngesting ? 'var(--muted-foreground)' : 'var(--background)',
                   border: 'none', padding: '10px 20px', cursor: isIngesting ? 'not-allowed' : 'pointer',
-                  fontFamily: "'JetBrains Mono', monospace", fontSize: '11px',
+                  fontFamily: "'JetBrains Mono', monospace", fontSize: '12px',
                   letterSpacing: '0.18em', textTransform: 'uppercase',
                   transition: 'background 0.25s ease, color 0.25s ease',
                 }}
@@ -361,7 +363,7 @@ export default function MirrorMemoryDemo() {
                 {isIngesting ? `${activeStageLabel}...` : 'Add to Memory'}
               </button>
               {!inputText && !isIngesting && (
-                <Mono style={{ fontSize: '10px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
+                <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.1em' }}>
                   ← uses placeholder if empty
                 </Mono>
               )}
@@ -383,7 +385,7 @@ export default function MirrorMemoryDemo() {
               }}>
                 {stageLogs.map((log, i) => (
                   <Mono key={i} style={{
-                    fontSize: '10px', display: 'block', lineHeight: 1.8,
+                    fontSize: '12px', display: 'block', lineHeight: 1.8,
                     color: i === stageLogs.length - 1 ? 'var(--foreground)' : 'var(--muted-foreground)',
                   }}>
                     {log}
@@ -396,11 +398,11 @@ export default function MirrorMemoryDemo() {
           {/* ── Panel 2: MEMORY BANK ── */}
           <div style={{ background: 'var(--background)', padding: '32px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '20px' }}>
-              <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
+              <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
                 02 · Memory Bank
               </Mono>
               {chunks.length > 0 && (
-                <Mono style={{ fontSize: '10px', color: 'var(--muted-foreground)' }}>
+                <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>
                   {chunks.length} chunk{chunks.length === 1 ? '' : 's'}
                 </Mono>
               )}
@@ -411,10 +413,10 @@ export default function MirrorMemoryDemo() {
                 border: '1px dashed var(--border)', padding: '40px 24px',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px',
               }}>
-                <Mono style={{ fontSize: '10px', color: 'var(--muted-foreground)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
                   Empty
                 </Mono>
-                <Mono style={{ fontSize: '10px', color: 'var(--muted-foreground)', opacity: 0.6 }}>
+                <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>
                   Add text to populate memory
                 </Mono>
               </div>
@@ -437,7 +439,7 @@ export default function MirrorMemoryDemo() {
 
           {/* ── Panel 3: QUERY ── */}
           <div style={{ background: 'var(--background)', padding: '32px' }}>
-            <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px' }}>
+            <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px' }}>
               03 · Retrieve
             </Mono>
 
@@ -470,7 +472,7 @@ export default function MirrorMemoryDemo() {
                 color: (!chunks.length || !queryText.trim() || isQuerying) ? 'var(--muted-foreground)' : 'var(--background)',
                 border: `1px solid ${(!chunks.length || !queryText.trim() || isQuerying) ? 'var(--border)' : 'var(--foreground)'}`,
                 padding: '10px 20px', cursor: (!chunks.length || !queryText.trim() || isQuerying) ? 'not-allowed' : 'pointer',
-                fontFamily: "'JetBrains Mono', monospace", fontSize: '11px',
+                fontFamily: "'JetBrains Mono', monospace", fontSize: '12px',
                 letterSpacing: '0.18em', textTransform: 'uppercase',
                 transition: 'all 0.25s ease',
               }}
@@ -479,7 +481,7 @@ export default function MirrorMemoryDemo() {
             </button>
 
             {!chunks.length && (
-              <Mono style={{ display: 'block', marginTop: '12px', fontSize: '10px', color: 'var(--muted-foreground)', opacity: 0.7 }}>
+              <Mono style={{ display: 'block', marginTop: '12px', fontSize: '12px', color: 'var(--muted-foreground)' }}>
                 Add text to memory first
               </Mono>
             )}
@@ -487,7 +489,7 @@ export default function MirrorMemoryDemo() {
             {/* Results */}
             {queryDone && (
               <div style={{ marginTop: '24px' }}>
-                <Mono style={{ fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '12px' }}>
+                <Mono style={{ fontSize: '12px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '12px' }}>
                   {results.length > 0
                     ? `${results.length} matching chunk${results.length === 1 ? '' : 's'} — see memory bank`
                     : 'No keyword matches found'}
@@ -496,7 +498,7 @@ export default function MirrorMemoryDemo() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {results.map(r => (
                       <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid var(--border)', padding: '10px 14px' }}>
-                        <Mono style={{ fontSize: '9px', color: 'var(--muted-foreground)', whiteSpace: 'nowrap' }}>
+                        <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', whiteSpace: 'nowrap' }}>
                           CHUNK {String(r.index + 1).padStart(2, '0')}
                         </Mono>
                         <div style={{ flex: 1, height: '2px', background: 'var(--border)', position: 'relative', overflow: 'hidden' }}>
@@ -507,7 +509,7 @@ export default function MirrorMemoryDemo() {
                             transition: 'width 0.6s cubic-bezier(0.4,0,0.2,1)',
                           }} />
                         </div>
-                        <Mono style={{ fontSize: '9px', color: 'var(--muted-foreground)', whiteSpace: 'nowrap' }}>
+                        <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', whiteSpace: 'nowrap' }}>
                           {r.score} match{r.score === 1 ? '' : 'es'}
                         </Mono>
                       </div>
@@ -522,10 +524,12 @@ export default function MirrorMemoryDemo() {
         {/* ── Footer note ── */}
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', maxWidth: '560px', marginTop: '32px' }}>
           <span style={{ width: '1px', minHeight: '40px', background: 'var(--border)', flexShrink: 0, marginTop: '3px' }} />
-          <Mono style={{ fontSize: '11px', lineHeight: 1.7, color: 'var(--muted-foreground)' }}>
-            Retrieval uses local keyword overlap — not vector similarity. Embedding inference, vector storage and semantic retrieval require the backend library, which is still under development.
+          <Mono style={{ fontSize: '12px', lineHeight: 1.7, color: 'var(--muted-foreground)' }}>
+            This preview uses local keyword overlap, not vector similarity. Embedding inference, vector storage and semantic retrieval run in the Rust library, not in your browser.
           </Mono>
         </div>
+</Disclosure>
+
       </div>
     </section>
   );
