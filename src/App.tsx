@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import IntroAnimation from './components/IntroAnimation';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Philosophy from './components/Philosophy';
@@ -14,6 +15,9 @@ import { useScrollReveal } from './hooks/useScrollReveal';
 
 export default function App() {
   const [isDark, setIsDark] = useState(true);
+  const [introState, setIntroState] = useState<'active' | 'revealing' | 'complete' | 'idle'>(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'idle' : 'active'
+  );
 
   useEffect(() => {
     if (isDark) {
@@ -24,25 +28,45 @@ export default function App() {
   }, [isDark]);
 
   const toggleTheme = () => setIsDark((prev) => !prev);
+  const revealPortfolio = useCallback(() => {
+    setIntroState((current) => current === 'active' ? 'revealing' : current);
+  }, []);
+  const completeIntro = useCallback((skipped: boolean) => {
+    setIntroState(skipped ? 'idle' : 'complete');
+  }, []);
 
   useScrollReveal();
 
-  return (
-    <div className="min-h-full bg-[var(--background)] text-[var(--foreground)] transition-colors duration-500">
-      <Navbar isDark={isDark} toggleTheme={toggleTheme} />
-      <main>
-        <Hero />
-        <Philosophy />
-        <About />
+  const introVisible = introState === 'active' || introState === 'revealing';
+  const introClass = `intro-${introState}`;
 
-        <Experience />
-        <MirrorMemory />
-        <MirrorMemoryDemo />
-        <Projects />
-        <MLLab />
-        <Skills />
-      </main>
-      <Footer />
-    </div>
+  return (
+    <>
+      <IntroAnimation
+        active={introVisible}
+        onReveal={revealPortfolio}
+        onComplete={completeIntro}
+      />
+      <div
+        className={`portfolio-shell ${introClass} min-h-full bg-[var(--background)] text-[var(--foreground)] transition-colors duration-500`}
+        aria-hidden={introVisible || undefined}
+        inert={introVisible || undefined}
+      >
+        <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+        <main>
+          <Hero />
+          <Philosophy />
+          <About />
+
+          <Experience />
+          <MirrorMemory />
+          <MirrorMemoryDemo />
+          <Projects />
+          <MLLab />
+          <Skills />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }

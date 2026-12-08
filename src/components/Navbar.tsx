@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { resumePreviewUrl, resumeUrl } from '../constants';
 
 interface NavbarProps {
   isDark: boolean;
@@ -16,6 +17,7 @@ const navLinks = [
 
 export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,13 +27,28 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen]);
+    if (!menuOpen && !resumeOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [menuOpen, resumeOpen]);
+
+  useEffect(() => {
+    if (!menuOpen && !resumeOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (resumeOpen) {
+        setResumeOpen(false);
+      } else {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen, resumeOpen]);
 
   return (
     <>
@@ -46,13 +63,14 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
           {/* Logo */}
           <a
             href="#"
-            className="font-mono text-sm tracking-[0.2em] uppercase text-[var(--foreground)] hover:text-[var(--muted-foreground)] transition-colors duration-300"
+            className="navbar-brand font-mono text-sm tracking-[0.2em] uppercase text-[var(--foreground)] hover:text-[var(--muted-foreground)] transition-colors duration-300"
+            data-navbar-brand
           >
             KISHORE V
           </a>
 
           {/* Desktop right */}
-          <div className="flex items-center gap-6">
+          <div className="navbar-actions flex items-center gap-6">
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
@@ -79,14 +97,13 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             </button>
 
             {/* Resume link */}
-            <a
-              href="/Kishore_V_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:block font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors duration-300"
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              className="hidden md:block font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors duration-300 cursor-pointer"
             >
               Resume
-            </a>
+            </button>
 
             {/* Menu button */}
             <button
@@ -148,20 +165,63 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
 
           {/* Menu footer */}
           <div className="px-6 md:px-12 pb-10 flex items-center justify-between">
-            <a
-              href="/Kishore_V_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--background)] opacity-50 hover:opacity-100 transition-opacity duration-300"
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                setResumeOpen(true);
+              }}
+              className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--background)] opacity-50 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
             >
-              Resume ↗
-            </a>
+              Resume
+            </button>
             <span className="font-mono text-xs text-[var(--background)]/30 tracking-wider">
               Chennai, India
             </span>
           </div>
         </div>
       </div>
+
+      {resumeOpen && (
+        <div
+          className="fixed inset-0 z-[120] overflow-y-auto bg-[var(--background)]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Kishore V resume preview"
+        >
+          <div className="sticky top-0 z-10 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md">
+            <div className="max-w-[1000px] mx-auto h-16 px-6 md:px-10 flex items-center justify-between">
+              <span className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)]">
+                Resume / Kishore V
+              </span>
+              <div className="flex items-center gap-5">
+                <a
+                  href={resumeUrl}
+                  download="Kishore_V_Resume.pdf"
+                  className="font-mono text-xs tracking-[0.16em] uppercase text-[var(--foreground)] hover:text-[var(--muted-foreground)] transition-colors"
+                >
+                  Download PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(false)}
+                  className="nav-item-hover font-mono text-xs tracking-[0.16em] uppercase text-[var(--foreground)] px-2 py-1 cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="max-w-[900px] mx-auto px-4 md:px-10 py-8 md:py-12">
+            <img
+              src={resumePreviewUrl}
+              alt="Kishore V resume"
+              className="block w-full h-auto border border-[var(--border)] bg-white"
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -1,40 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 
 const pipeline = [
-  { label: 'Documents',     detail: 'PDF · DOCX · TXT'                              },
-  { label: 'Extraction',    detail: 'Format detection · parsing'                     },
-  { label: 'Cleaning',      detail: 'Text normalization · whitespace cleanup'         },
-  { label: 'Chunking',      detail: '1500 characters · 300 character overlap'        },
-  { label: 'Embeddings',    detail: 'Fine-tuned embedding model · Safetensors · Candle'},
-  { label: 'Vector Storage',detail: 'Planned vector database integration'            },
-  { label: 'Retrieval',     detail: 'Planned retrieval pipeline'                     },
-  { label: 'Context',       detail: 'Planned context construction'                   },
-  { label: 'LLM',           detail: 'Planned RAG integration'                        },
-  { label: 'Response',      detail: 'Planned end-to-end RAG response'               },
+  { label: 'Documents',     detail: 'PDF · DOCX · TXT · ingestion complete'                 },
+  { label: 'Extraction',    detail: 'Format detection · text extraction · batch processing' },
+  { label: 'Cleaning',      detail: 'Normalization · whitespace cleanup'                    },
+  { label: 'Chunking',      detail: 'Configurable size · overlap'                            },
+  { label: 'Embeddings',    detail: 'FastEmbed · Hugging Face · Safetensors · Candle'        },
+  { label: 'Vector Storage',detail: 'Qdrant integration · completed'                         },
+  { label: 'Retrieval',     detail: 'Vector-based semantic retrieval · completed'            },
+  { label: 'Context',       detail: 'Context construction · ongoing'                         },
+  { label: 'LLM',           detail: 'LLM integration · planned'                              },
+  { label: 'Response',      detail: 'End-to-end RAG response · planned'                      },
 ];
 
 const implemented = [
   'File format detection',
-  'PDF, DOCX and TXT extraction',
+  'PDF, DOCX and TXT support',
+  'Document text extraction',
   'Batch processing',
+  'Document processing pipeline',
   'Text cleaning',
+  'Text normalization',
+  'Whitespace cleanup',
   'Text chunking',
-  'PDF page-based processing',
-  '1500-character chunks with 300-character overlap',
+  'Configurable chunk sizes',
+  'Chunk overlap',
+  'Automated tests for core processing modules',
   'Fine-tuned embedding model',
-  'PyTorch → Safetensors conversion',
-  'Candle (Rust-native inference)',
-  'Rust',
-  'Automated testing',
+  'Embedding provider integration',
+  'Runtime embedding inference',
+  'Safetensors model format',
+  'Candle-based Rust inference work',
+  'FastEmbed integration',
+  'Hugging Face model support',
+  'Provider-based embedding integration',
+  'Qdrant integration',
+  'Vector storage functionality',
+  'Vector-based semantic retrieval',
+  'Retrieval functionality using the vector database',
+  'Memory management functionality',
 ];
 
 const planned = [
-  'FastEmbed integration',
-  'Hugging Face model support',
-  'Vector database integration',
-  'Retrieval pipeline',
-  'Memory management',
-  'Complete RAG workflow',
+  'Context construction',
+  'LLM integration',
+  'End-to-end response generation',
+  'Self-contained executable or distribution',
+  'Bundled runtime without separate Rust, Cargo, Docker or Qdrant installation',
 ];
 
 function useReveal(threshold = 0.06) {
@@ -258,7 +270,7 @@ export default function MirrorMemory() {
           </h2>
 
           <p style={{ fontSize: '18px', lineHeight: 1.65, color: 'var(--muted-foreground)', maxWidth: '480px', fontWeight: 300 }}>
-            A high-performance Rust library for RAG and long-term AI agent memory.
+            Mirror Memory is a high-performance Rust library for Retrieval-Augmented Generation (RAG) and long-term AI agent memory. It is designed to provide reusable memory infrastructure that applications and AI models can use to store, organize and retrieve information.
           </p>
         </div>
 
@@ -343,7 +355,7 @@ export default function MirrorMemory() {
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', maxWidth: '560px', marginTop: '56px', ...fadeIn(0.15) }}>
           <span style={{ width: '1px', minHeight: '48px', background: 'var(--border)', flexShrink: 0, marginTop: '4px' }} />
           <p style={{ fontSize: '13px', lineHeight: 1.75, color: 'var(--muted-foreground)' }}>
-            Mirror Memory is being built as a production-quality Rust crate. The embedding model is trained and exported; the ingestion pipeline is operational. Retrieval and the full RAG workflow are next.
+            Mirror Memory has evolved from its initial document-processing foundation into a more complete memory infrastructure. Its development now covers document ingestion, text processing, embedding provider integration, vector storage through Qdrant, semantic retrieval and memory management. The project is progressing towards a self-contained executable or distribution that packages the required runtime components so developers do not need to install Rust, Cargo, Docker or Qdrant separately.
           </p>
         </div>
 

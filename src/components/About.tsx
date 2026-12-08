@@ -34,14 +34,14 @@ export default function About() {
                   B.Tech Information Technology
                 </p>
                 <p className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)]">
-                  Easwari Engineering College
+                  Easwari Engineering College, Ramapuram
                 </p>
                 <p className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)]">
                   2025 – 2029
                 </p>
               </div>
               <p className="text-base leading-relaxed text-[var(--muted-foreground)] max-w-sm">
-                A first-year student drawn to the frontier of intelligent systems and scalable software. Curious about how systems think, scale, and fail — and then how to make them better.
+                A second-year student drawn to the frontier of intelligent systems and scalable software. Curious about how systems think, scale, and fail — and then how to make them better.
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function About() {
                 Institution
               </span>
               <span className="font-serif text-lg text-[var(--foreground)]">
-                Easwari Engineering College
+                Easwari Engineering College, Ramapuram
               </span>
             </div>
             <div className="md:border-r md:border-[var(--border)] md:px-8">

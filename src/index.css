@@ -80,6 +80,339 @@ body {
               color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Cinematic opening identity */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #050505;
+  color: #f0efe9;
+  clip-path: inset(0 0 0 0);
+  animation: intro-environment-open 1.25s 4.25s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: clip-path;
+}
+
+.intro-environment-layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-101%, 0, 0);
+  will-change: transform;
+}
+
+.intro-environment-lead {
+  z-index: 1;
+  background: var(--secondary);
+  animation: intro-panel-in 0.9s 3.85s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-environment-main {
+  z-index: 2;
+  background: var(--background);
+  animation: intro-panel-in 0.9s 4.05s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-lockup {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  max-width: calc(100vw - 3rem);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.intro-mark-mask {
+  width: clamp(4.5rem, 10vw, 7rem);
+  height: clamp(4.5rem, 10vw, 7rem);
+  flex: 0 0 auto;
+  overflow: hidden;
+  clip-path: inset(50% 50% 50% 50%);
+  animation: intro-mark-mask-in 0.85s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: clip-path;
+}
+
+.intro-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.24);
+  animation: intro-mark-settle 1.05s 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.intro-wordmark-clip {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: intro-wordmark-open 1s 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: max-width;
+}
+
+.intro-wordmark {
+  display: flex;
+  color: #f0efe9;
+  font-size: clamp(1.2rem, 4vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.18em, 1vw, 0.32em);
+  line-height: 1;
+}
+
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(-0.65em, 105%, 0);
+  clip-path: inset(100% 0 0 0);
+  animation: intro-letter-in 0.55s calc(1.04s + var(--letter-index) * 0.09s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity, transform, clip-path;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 4;
+  right: clamp(1.5rem, 4vw, 3rem);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  border: 0;
+  background: transparent;
+  color: rgba(240, 239, 233, 0.62);
+  padding: 0.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  color: #f0efe9;
+}
+
+.portfolio-shell .navbar-brand,
+.portfolio-shell .navbar-actions,
+.hero-intro-status,
+.hero-intro-section,
+.hero-intro-subtitle,
+.hero-intro-actions,
+.hero-intro-photo,
+.hero-name-line,
+.hero-tagline-line {
+  will-change: opacity, transform, clip-path;
+}
+
+.portfolio-shell.intro-active > header {
+  opacity: 0;
+}
+
+.portfolio-shell.intro-active .navbar-brand,
+.portfolio-shell.intro-active .navbar-actions {
+  opacity: 0;
+}
+
+.portfolio-shell.intro-active .hero-intro-status {
+  opacity: 0;
+  transform: translate3d(-1rem, 0, 0);
+}
+
+.portfolio-shell.intro-active .hero-intro-section {
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+}
+
+.portfolio-shell.intro-active .hero-name-line,
+.portfolio-shell.intro-active .hero-tagline-line {
+  transform: translate3d(0, 115%, 0);
+}
+
+.portfolio-shell.intro-active .hero-intro-subtitle,
+.portfolio-shell.intro-active .hero-intro-actions {
+  opacity: 0;
+  transform: translate3d(0, 1rem, 0);
+}
+
+.portfolio-shell.intro-active .hero-intro-photo {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.portfolio-shell.intro-active .hero-intro-photo .hero-photo-wrap img {
+  transform: scale(1.07);
+}
+
+.hero-text-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-name-line,
+.hero-tagline-line {
+  display: block;
+}
+
+.portfolio-shell.intro-revealing > header {
+  opacity: 1;
+}
+
+.portfolio-shell.intro-revealing .navbar-brand {
+  animation: intro-interface-item-in 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .navbar-actions {
+  animation: intro-interface-item-in 0.65s 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-status {
+  animation: intro-status-in 0.65s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-section {
+  overflow: hidden;
+  animation: intro-section-in 0.6s 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-name-line {
+  animation: intro-type-line-in 0.75s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-subtitle {
+  animation: intro-hero-item-in 0.6s 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-tagline-line {
+  animation: intro-type-line-in 0.68s 0.82s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-text-mask + .hero-text-mask .hero-tagline-line {
+  animation-delay: 0.92s;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-actions {
+  animation: intro-hero-item-in 0.6s 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-photo {
+  animation: intro-photo-mask-in 1.25s 0.25s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.portfolio-shell.intro-revealing .hero-intro-photo .hero-photo-wrap img {
+  animation: intro-photo-scale-in 1.45s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes intro-mark-mask-in {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-mark-settle {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-wordmark-open {
+  to {
+    max-width: 22rem;
+  }
+}
+
+@keyframes intro-letter-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-panel-in {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-environment-open {
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes intro-interface-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.65rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-status-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-1rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-section-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-type-line-in {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-hero-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-photo-mask-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-photo-scale-in {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 .font-serif {
   font-family: 'Instrument Serif', Georgia, serif;
 }
@@ -200,6 +533,17 @@ body:hover::-webkit-scrollbar-thumb {
 
 /* Reduce motion — disable transforms, keep color feedback */
 @media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+  .portfolio-shell > header,
+  .hero-intro-status,
+  .hero-intro-item,
+  .hero-intro-photo {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
   .btn-lift:hover,
   .hero-photo-wrap:hover img {
     transform: none !important;

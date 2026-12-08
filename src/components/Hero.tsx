@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import kishorPhoto from '../imports/Kish_Portfolio.png';
+import { resumeUrl } from '../constants';
 
 export default function Hero() {
   const leftRef = useRef<HTMLDivElement>(null);
@@ -17,7 +18,7 @@ export default function Hero() {
     <section className="relative min-h-screen flex flex-col">
       {/* Status bar */}
       <div className="pt-24 pb-6 px-6 md:px-12 max-w-[1400px] mx-auto w-full">
-        <div className="flex items-center gap-2.5 reveal visible">
+        <div className="hero-intro-status flex items-center gap-2.5 reveal visible">
           <span className="pulse-dot w-2 h-2 rounded-full bg-[var(--foreground)] opacity-70" />
           <span className="font-mono text-xs tracking-[0.16em] uppercase text-[var(--muted-foreground)]">
             Open to internships & opportunities
@@ -33,30 +34,37 @@ export default function Hero() {
           className="reveal flex flex-col justify-center lg:pr-16 xl:pr-24 py-8 lg:py-16"
         >
           {/* Section marker */}
-          <div className="flex items-center gap-3 mb-12">
-            <span className="font-mono text-xs text-[var(--muted-foreground)] tracking-[0.2em]">01</span>
+          <div className="hero-intro-section flex items-center gap-3 mb-12">
+            <span className="hero-section-number font-mono text-xs text-[var(--muted-foreground)] tracking-[0.2em]">01</span>
             <span className="h-px flex-1 max-w-[40px] bg-[var(--border)]" />
           </div>
 
           {/* Name */}
-          <h1 className="font-serif text-6xl sm:text-7xl xl:text-8xl leading-[0.9] tracking-tight text-[var(--foreground)] mb-8">
-            <span className="italic">Kishore</span> V.
+          <h1 className="hero-intro-item hero-intro-heading font-serif text-6xl sm:text-7xl xl:text-8xl leading-[0.9] tracking-tight text-[var(--foreground)] mb-8">
+            <span className="hero-text-mask">
+              <span className="hero-name-line"><span className="italic">Kishore</span> V</span>
+            </span>
           </h1>
 
           {/* Role tag */}
-          <div className="mb-10">
+          <div className="hero-intro-item hero-intro-subtitle mb-10">
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)]">
               B.Tech IT Student
             </span>
           </div>
 
           {/* Tagline */}
-          <p className="text-lg md:text-xl text-[var(--muted-foreground)] font-light leading-relaxed max-w-sm mb-12">
-            "Exploring the difficult.<br />Building what comes next."
+          <p className="hero-intro-item hero-intro-tagline text-lg md:text-xl text-[var(--muted-foreground)] font-light leading-relaxed max-w-sm mb-12">
+            <span className="hero-text-mask">
+              <span className="hero-tagline-line">"Exploring the difficult.</span>
+            </span>
+            <span className="hero-text-mask">
+              <span className="hero-tagline-line">Building what comes next."</span>
+            </span>
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="hero-intro-item hero-intro-actions flex flex-col sm:flex-row gap-4">
             <a
               href="#projects"
               className="btn-lift inline-flex items-center justify-center h-12 px-8 bg-[var(--foreground)] text-[var(--background)] font-mono text-xs tracking-[0.2em] uppercase hover:bg-[var(--muted-foreground)]"
@@ -64,9 +72,8 @@ export default function Hero() {
               View Projects
             </a>
             <a
-              href="/Kishore_V_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={resumeUrl}
+              download="Kishore_V_Resume.pdf"
               className="btn-lift inline-flex items-center justify-center h-12 px-8 border border-[var(--border)] text-[var(--foreground)] font-mono text-xs tracking-[0.2em] uppercase hover:border-[var(--foreground)]"
             >
               Download Resume
@@ -79,7 +86,7 @@ export default function Hero() {
           ref={rightRef}
           className="reveal reveal-delay-2 relative flex items-center justify-center lg:justify-end"
         >
-          <div className="relative w-full max-w-[460px] aspect-[3/4]">
+          <div className="hero-intro-photo relative w-full max-w-[460px] aspect-[3/4]">
             {/* Technical grid overlay — editorial decoration */}
             <div className="absolute inset-0 pointer-events-none z-10">
               {/* Corner marks */}
