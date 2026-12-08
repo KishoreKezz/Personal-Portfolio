@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Images and the resume are stored in Git LFS; without this only pointer files are deployed.
+          lfs: true
       - uses: pnpm/action-setup@v4
         with:
           version: 10.34.3
