@@ -1,73 +1,155 @@
-import { useEffect, useRef } from 'react';
-import kishorPhoto from '../imports/Kish_Portfolio.png';
+import { useState } from 'react';
+import portrait from '../imports/Kish_Portfolio.webp';
 import { resumeUrl } from '../constants';
+import PointField from './PointField';
+
+// Each entry is one searchable "document" and one cluster in the point field.
+const documents = [
+  {
+    name: 'Mirror Memory',
+    href: '#mirror-memory',
+    keywords: 'building build mirror memory rag rust library flagship agent agents retrieval vector qdrant chunking chunks documents ingestion llm demo pipeline',
+    answer: 'Mirror Memory: a Rust library for RAG and long-term AI agent memory, currently in development.',
+  },
+  {
+    name: 'ML Lab',
+    href: '#mllab',
+    keywords: 'ml lab embedding embeddings results model models fine tuned tuning finetuning recall ndcg mrr beir benchmark evaluation accuracy bge gooaq candle safetensors inference training machine learning',
+    answer: 'Fine-tuned BAAI/bge-small-en-v1.5 on GooAQ: 82.37% Recall@1 and 90.75% NDCG@10.',
+  },
+  {
+    name: 'About',
+    href: '#about',
+    keywords: 'about education where study studying college easwari degree btech information technology student university chennai interests learning who',
+    answer: 'B.Tech Information Technology at Easwari Engineering College, 2025–2029.',
+  },
+  {
+    name: 'Experience',
+    href: '#experience',
+    keywords: 'experience intern internship work working job company solved deepsearch remote role career',
+    answer: 'Deepsearch Intern at Solved Mirror, working on retrieval and memory.',
+  },
+  {
+    name: 'Skills',
+    href: '#skills',
+    keywords: 'skills skill languages python rust pytorch tensorflow scikit transformers qdrant candle flask fastapi rest restapi api html css stack tools technology technologies web',
+    answer: 'Python, Rust, PyTorch, Sentence Transformers, Candle and Qdrant.',
+  },
+  {
+    name: 'Projects',
+    href: '#projects',
+    keywords: 'projects project featured portfolio agro agriculture farm complaint nlp classification attendance face recognition opencv insightface mediapipe mnist digit handwritten cnn',
+    answer: 'Agro Smart Monitor, a complaint management system, smart attendance and handwritten digit classification.',
+  },
+  {
+    name: 'Philosophy',
+    href: '#philosophy',
+    keywords: 'philosophy approach mindset values believe motivation deconstruct obvious reimagine possible curious curiosity',
+    answer: 'Deconstruct the obvious. Reimagine the possible.',
+  },
+  {
+    name: 'Contact',
+    href: '#contact',
+    keywords: 'contact email mail reach hire hiring talk connect github linkedin message collaborate opportunities resume',
+    answer: 'Email me, or find me on GitHub and LinkedIn.',
+  },
+];
+
+// One button per section; each label is also a keyword for that section.
+const suggestions = documents.map((doc) => doc.name);
+
+const stopWords = new Set('a an the are you your is do does what of in at me my can how to for on'.split(' '));
+
+const metrics = [
+  { value: '82.37%', label: 'Recall@1' },
+  { value: '90.75%', label: 'NDCG@10' },
+  { value: '88.37%', label: 'MRR@10' },
+];
+
+function queryWords(query: string) {
+  return (query.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 1 && !stopWords.has(w));
+}
+
+function findDocument(words: string[]) {
+  const scores = documents.map((doc) => {
+    const keywords = doc.keywords.split(' ');
+    return words.filter((w) => keywords.some((k) => k === w || (w.length > 3 && k.startsWith(w)))).length;
+  });
+  const best = Math.max(...scores);
+  return best > 0 ? scores.indexOf(best) : -1;
+}
 
 export default function Hero() {
-  const leftRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      leftRef.current?.classList.add('visible');
-      setTimeout(() => rightRef.current?.classList.add('visible'), 180);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
+  const [query, setQuery] = useState('');
+  const words = queryWords(query);
+  const hit = findDocument(words);
+  const match = documents[hit];
 
   return (
-    <section className="relative min-h-screen flex flex-col">
-      {/* Status bar */}
-      <div className="pt-24 pb-6 px-6 md:px-12 max-w-[1400px] mx-auto w-full">
-        <div className="hero-intro-status flex items-center gap-2.5 reveal visible">
-          <span className="pulse-dot w-2 h-2 rounded-full bg-[var(--foreground)] opacity-70" />
-          <span className="font-mono text-xs tracking-[0.16em] uppercase text-[var(--muted-foreground)]">
-            Open to internships & opportunities
+    <section className="cover">
+      <PointField labels={documents.map((doc) => doc.name)} active={hit} />
+
+      <div className="cover-inner">
+        <div className="cover-status font-mono">
+          <span className="flex items-center gap-2.5">
+            <span className="pulse-dot w-2 h-2 shrink-0 rounded-full bg-[var(--signal)]" />
+            Open to ML & software engineering internships
           </span>
+          <span>Chennai, India</span>
         </div>
-      </div>
 
-      {/* Cinematic split layout */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 max-w-[1400px] mx-auto w-full px-6 md:px-12 gap-8 lg:gap-0 pb-16 lg:pb-0">
-        {/* Left: Text content */}
-        <div
-          ref={leftRef}
-          className="reveal flex flex-col justify-center lg:pr-16 xl:pr-24 py-8 lg:py-16"
-        >
-          {/* Section marker */}
-          <div className="hero-intro-section flex items-center gap-3 mb-12">
-            <span className="hero-section-number font-mono text-xs text-[var(--muted-foreground)] tracking-[0.2em]">01</span>
-            <span className="h-px flex-1 max-w-[40px] bg-[var(--border)]" />
-          </div>
+        <div className="cover-main">
+          <img className="cover-portrait" src={portrait} width={920} height={1380} alt="Portrait of Kishore V" />
 
-          {/* Name */}
-          <h1 className="hero-intro-item hero-intro-heading font-serif text-6xl sm:text-7xl xl:text-8xl leading-[0.9] tracking-tight text-[var(--foreground)] mb-8">
-            <span className="hero-text-mask">
-              <span className="hero-name-line"><span className="italic">Kishore</span> V</span>
+          <h1 className="cover-name font-serif" aria-label="Kishore V">
+            <span aria-hidden="true">
+              <i>Kishore <span className="not-italic">V</span></i>
             </span>
           </h1>
 
-          {/* Role tag */}
-          <div className="hero-intro-item hero-intro-subtitle mb-10">
-            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)]">
-              B.Tech IT Student
-            </span>
+          <p className="cover-role">I build retrieval and memory systems for AI, in Rust and Python.</p>
+
+          <div className="cover-search">
+            <label className="cover-input font-mono">
+              <span aria-hidden="true">›</span>
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Ask about my work…"
+                aria-label="Search this portfolio"
+                autoComplete="off"
+              />
+            </label>
+
+            <div className="cover-chips">
+              {suggestions.map((text) => (
+                <button key={text} type="button" className="font-mono" onClick={() => setQuery(text)}>
+                  {text}
+                </button>
+              ))}
+            </div>
+
+            <div className="cover-answer" aria-live="polite">
+              <span className="cover-source font-mono">
+                {match ? `Source · ${match.name}` : words.length ? 'No keyword match' : 'Keyword search · runs in your browser'}
+              </span>
+              {match ? (
+                <>
+                  {match.answer}{' '}
+                  <a href={match.href} className="underline underline-offset-4">Go to section</a>
+                </>
+              ) : words.length ? (
+                'Try asking about projects, skills or education.'
+              ) : (
+                'Type a question or pick one above.'
+              )}
+            </div>
           </div>
 
-          {/* Tagline */}
-          <p className="hero-intro-item hero-intro-tagline text-lg md:text-xl text-[var(--muted-foreground)] font-light leading-relaxed max-w-sm mb-12">
-            <span className="hero-text-mask">
-              <span className="hero-tagline-line">"Exploring the difficult.</span>
-            </span>
-            <span className="hero-text-mask">
-              <span className="hero-tagline-line">Building what comes next."</span>
-            </span>
-          </p>
-
-          {/* CTAs */}
-          <div className="hero-intro-item hero-intro-actions flex flex-col sm:flex-row gap-4">
+          <div className="cover-actions">
             <a
-              href="#projects"
-              className="btn-lift inline-flex items-center justify-center h-12 px-8 bg-[var(--foreground)] text-[var(--background)] font-mono text-xs tracking-[0.2em] uppercase hover:bg-[var(--muted-foreground)]"
+              href="#mirror-memory"
+              className="btn-lift inline-flex items-center justify-center h-12 px-8 bg-[var(--foreground)] text-[var(--background)] font-mono text-xs tracking-[0.2em] uppercase"
             >
               View Projects
             </a>
@@ -81,65 +163,16 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Editorial photo treatment */}
-        <div
-          ref={rightRef}
-          className="reveal reveal-delay-2 relative flex items-center justify-center lg:justify-end"
-        >
-          <div className="hero-intro-photo relative w-full max-w-[460px] aspect-[3/4]">
-            {/* Technical grid overlay — editorial decoration */}
-            <div className="absolute inset-0 pointer-events-none z-10">
-              {/* Corner marks */}
-              <span className="absolute top-0 left-0 w-6 h-6 border-t border-l border-[var(--border)]" />
-              <span className="absolute top-0 right-0 w-6 h-6 border-t border-r border-[var(--border)]" />
-              <span className="absolute bottom-0 left-0 w-6 h-6 border-b border-l border-[var(--border)]" />
-              <span className="absolute bottom-0 right-0 w-6 h-6 border-b border-r border-[var(--border)]" />
-
-              {/* Vertical label */}
-              <div className="absolute -right-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 hidden lg:flex">
-                <span className="h-12 w-px bg-[var(--border)]" />
-                <span
-                  className="font-mono text-[10px] text-[var(--muted-foreground)] tracking-[0.2em] uppercase"
-                  style={{ writingMode: 'vertical-rl' }}
-                >
-                  KV / 2025
-                </span>
-                <span className="h-12 w-px bg-[var(--border)]" />
+        <div className="cover-footer font-mono">
+          <dl className="cover-metrics">
+            {metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt>{metric.label}</dt>
+                <dd className="font-serif">{metric.value}</dd>
               </div>
-            </div>
-
-            {/* Portrait — editorial monochrome treatment */}
-            <div className="hero-photo-wrap w-full h-full bg-[#0a0a0a] relative">
-              <img
-                src={kishorPhoto}
-                alt="Kishore V — B.Tech IT Student"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-
-            {/* Caption */}
-            <div className="absolute -bottom-8 left-0 right-0 flex items-center justify-between">
-              <span className="font-mono text-[10px] tracking-[0.15em] text-[var(--muted-foreground)] uppercase">
-                Chennai, India
-              </span>
-              <span className="font-mono text-[10px] tracking-[0.15em] text-[var(--muted-foreground)] uppercase">
-                2025–2029
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom divider with scroll cue */}
-      <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12 py-8 lg:py-12 flex items-center justify-between border-t border-[var(--border)] mt-16">
-        <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)]">
-          Easwari Engineering College
-        </span>
-        <div className="flex items-center gap-2 text-[var(--muted-foreground)]">
-          <span className="font-mono text-xs tracking-wider">Scroll</span>
-          <svg className="animate-bounce" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
+            ))}
+          </dl>
+          <span>Fine-tuned embedding model · BEIR</span>
         </div>
       </div>
     </section>

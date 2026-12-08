@@ -4,7 +4,7 @@ const CATEGORIES = [
   {
     index: '01',
     label: 'Languages',
-    items: ['Python', 'C', 'C++', 'Rust', 'JavaScript'],
+    items: ['Python', 'C', 'C++', 'Rust'],
   },
   {
     index: '02',
@@ -19,7 +19,7 @@ const CATEGORIES = [
   {
     index: '04',
     label: 'Web',
-    items: ['HTML', 'CSS', 'Flask', 'FastAPI'],
+    items: ['HTML', 'CSS', 'Flask', 'FastAPI', 'REST API'],
   },
 ];
 
@@ -107,7 +107,7 @@ function CategoryRow({
         gridTemplateColumns: '200px 1fr',
         gap: '32px',
         alignItems: 'flex-start',
-        padding: '28px 0',
+        padding: '16px 0',
       }}
         className="skills-row"
       >
@@ -122,7 +122,7 @@ function CategoryRow({
           paddingTop: '2px',
         }}>
           <Mono style={{
-            fontSize: '10px',
+            fontSize: '12px',
             letterSpacing: '0.18em',
             color: 'var(--muted-foreground)',
             flexShrink: 0,
@@ -172,26 +172,26 @@ export default function Skills() {
     <section id="skills" style={{ borderBottom: '1px solid var(--border)' }}>
       <div
         ref={ref}
-        style={{ maxWidth: '1400px', margin: '0 auto', padding: '96px 48px' }}
+        className="section-pad"
       >
         {/* Section marker */}
         <div style={{
           display: 'flex', alignItems: 'center', gap: '16px',
-          marginBottom: '64px',
+          marginBottom: '32px',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(14px)',
           transition: 'opacity 0.7s ease, transform 0.7s ease',
         }}>
-          <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em' }}>08</Mono>
+          <Mono style={{ fontSize: '12px', color: 'var(--signal)', letterSpacing: '0.2em' }}>05</Mono>
           <span style={{ height: '1px', width: '32px', background: 'var(--border)' }} />
-          <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+          <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
             Skills
           </Mono>
         </div>
 
         {/* Heading */}
         <div style={{
-          marginBottom: '72px',
+          marginBottom: '32px',
           opacity: visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(14px)',
           transition: 'opacity 0.8s 0.05s ease, transform 0.8s 0.05s ease',

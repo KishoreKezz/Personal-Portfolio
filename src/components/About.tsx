@@ -11,11 +11,11 @@ const learning = ['Rust', 'Python'];
 
 export default function About() {
   return (
-    <section id="about" className="py-24 md:py-36 border-b border-[var(--border)]">
+    <section id="about" className="py-12 md:py-16 border-b border-[var(--border)]">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         {/* Section marker */}
-        <div className="flex items-center gap-4 mb-16 reveal">
-          <span className="font-mono text-xs text-[var(--muted-foreground)] tracking-[0.2em]">03</span>
+        <div className="flex items-center gap-4 mb-8 reveal">
+          <span className="font-mono text-xs text-[var(--signal)] tracking-[0.2em]">07</span>
           <span className="h-px w-8 bg-[var(--border)]" />
           <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)]">
             About & Education
@@ -27,7 +27,7 @@ export default function About() {
           <div className="lg:col-span-5 lg:pr-12 xl:pr-20">
             <div className="reveal">
               <h2 className="font-serif italic text-5xl md:text-6xl leading-tight text-[var(--foreground)] mb-8">
-                Kishore V
+                About me
               </h2>
               <div className="space-y-1 mb-10">
                 <p className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--muted-foreground)]">
@@ -40,9 +40,14 @@ export default function About() {
                   2025 – 2029
                 </p>
               </div>
-              <p className="text-base leading-relaxed text-[var(--muted-foreground)] max-w-sm">
-                A second-year student drawn to the frontier of intelligent systems and scalable software. Curious about how systems think, scale, and fail — and then how to make them better.
-              </p>
+              <div className="space-y-4 text-base leading-relaxed text-[var(--muted-foreground)] max-w-md">
+                <p>
+                  I'm an Information Technology student who likes to understand systems from the ground up. My work sits where software engineering meets machine learning: retrieval, embeddings and long-term memory for AI, built mainly with Python and Rust.
+                </p>
+                <p>
+                  I question assumptions, learn by experimenting and measure what changes. My aim is to turn that understanding into software that is useful, reliable and open to new possibilities.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -87,35 +92,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* Education detail card */}
-        <div className="mt-20 reveal reveal-delay-3">
-          <div className="border border-[var(--border)] p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
-            <div className="md:border-r md:border-[var(--border)] md:pr-8">
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] block mb-3">
-                Institution
-              </span>
-              <span className="font-serif text-lg text-[var(--foreground)]">
-                Easwari Engineering College, Ramapuram
-              </span>
-            </div>
-            <div className="md:border-r md:border-[var(--border)] md:px-8">
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] block mb-3">
-                Programme
-              </span>
-              <span className="font-serif text-lg text-[var(--foreground)]">
-                B.Tech Information Technology
-              </span>
-            </div>
-            <div className="md:pl-8">
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--muted-foreground)] block mb-3">
-                Duration
-              </span>
-              <span className="font-serif text-lg text-[var(--foreground)]">
-                2025 – 2029
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

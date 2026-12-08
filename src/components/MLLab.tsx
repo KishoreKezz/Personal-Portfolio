@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Disclosure from './Disclosure';
 
 // ── types & data ──────────────────────────────────────────────────────────────
 
@@ -13,12 +14,12 @@ const PIPELINE = [
     index: '02',
     label: 'Dataset',
     value: 'GooAQ',
-    note: 'Google AutoComplete question-answer pairs for retrieval fine-tuning',
+    note: 'Google Autocomplete question-answer pairs for retrieval fine-tuning',
   },
   {
     index: '03',
     label: 'Fine-Tuning',
-    value: 'MultipleNegativesRankingLoss',
+    value: 'Multiple​Negatives​Ranking​Loss',
     note: 'Contrastive loss that pushes query–answer pairs closer in embedding space',
   },
   {
@@ -112,14 +113,14 @@ function MetricCard({ label, value, unit, active }: { label: string; value: numb
       style={{
         border: `1px solid ${hov ? 'var(--foreground)' : 'var(--border)'}`,
         background: hov ? 'var(--hover-bg)' : 'transparent',
-        padding: '36px 32px',
+        padding: '24px',
         transition: 'border-color 0.3s ease, background 0.3s ease',
         cursor: 'default',
         flex: '1 1 200px',
       }}
     >
       <Mono style={{
-        fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
+        fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase',
         color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px',
         transform: hov ? 'translateY(-1px)' : 'translateY(0)',
         transition: 'transform 0.25s ease',
@@ -172,7 +173,7 @@ function PipelineRow({
           borderRight: '1px solid var(--border)',
           width: '36px', flexShrink: 0,
         }}>
-          <Mono style={{ fontSize: '10px', color: lit ? 'var(--foreground)' : 'var(--muted-foreground)', letterSpacing: '0.1em', transition: 'color 0.5s ease' }}>
+          <Mono style={{ fontSize: '12px', color: lit ? 'var(--foreground)' : 'var(--muted-foreground)', letterSpacing: '0.1em', transition: 'color 0.5s ease' }}>
             {step.index}
           </Mono>
         </div>
@@ -194,9 +195,9 @@ function PipelineRow({
 
         {/* Label + value */}
         <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          flex: 1, padding: '18px 20px',
-          gap: '16px',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
+          flex: 1, minWidth: 0, padding: '18px 20px',
+          gap: '8px 16px',
         }}>
           <div>
             <span style={{
@@ -210,9 +211,9 @@ function PipelineRow({
               {step.label}
             </span>
           </div>
-          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+          <div style={{ textAlign: 'right', minWidth: 0, overflowWrap: 'anywhere' }}>
             <Mono style={{
-              fontSize: '11px', letterSpacing: '0.1em',
+              fontSize: '12px', letterSpacing: '0.1em',
               color: lit ? 'var(--foreground)' : 'var(--muted-foreground)',
               display: 'block',
               transition: 'color 0.5s ease',
@@ -220,7 +221,7 @@ function PipelineRow({
               {step.value}
             </Mono>
             <span style={{
-              fontSize: '11px', color: 'var(--muted-foreground)',
+              fontSize: '12px', color: 'var(--muted-foreground)',
               display: 'none',
             }}
               className="pipeline-note"
@@ -238,7 +239,7 @@ function PipelineRow({
           borderTop: '1px solid var(--border)',
           background: 'var(--secondary)',
         }}>
-          <span style={{ fontSize: '11px', lineHeight: 1.6, color: 'var(--muted-foreground)' }}>
+          <span style={{ fontSize: '12px', lineHeight: 1.6, color: 'var(--muted-foreground)' }}>
             {step.note}
           </span>
         </div>
@@ -283,22 +284,22 @@ export default function MLLab() {
 
   return (
     <section id="mllab" style={{ borderBottom: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '96px 48px' }}>
+      <div className="section-pad">
 
         {/* ── Section marker ── */}
         <div
           ref={headerRef}
-          style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '64px', ...fade(headerVisible) }}
+          style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px', ...fade(headerVisible) }}
         >
-          <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em' }}>07</Mono>
+          <Mono style={{ fontSize: '12px', color: 'var(--signal)', letterSpacing: '0.2em' }}>03</Mono>
           <span style={{ height: '1px', width: '32px', background: 'var(--border)' }} />
-          <Mono style={{ fontSize: '11px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
+          <Mono style={{ fontSize: '12px', color: 'var(--muted-foreground)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
             ML Lab
           </Mono>
         </div>
 
         {/* ── Opening question ── */}
-        <div style={{ marginBottom: '72px', ...fade(headerVisible, 0.05) }}>
+        <div style={{ marginBottom: '32px', ...fade(headerVisible, 0.05) }}>
           <p style={{
             fontFamily: "'Instrument Serif', Georgia, serif",
             fontStyle: 'italic',
@@ -313,14 +314,35 @@ export default function MLLab() {
           </p>
         </div>
 
-        {/* ── Two-column layout: pipeline + metrics ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '48px', alignItems: 'start' }}>
+            {/* Metrics */}
+            <div ref={metricsRef}>
+              <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '24px', ...fade(metricsVisible) }}>
+                Evaluation results
+              </Mono>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1px', background: 'var(--border)', marginBottom: '32px' }}>
+                {METRICS.map(m => (
+                  <MetricCard key={m.label} {...m} active={metricsVisible} />
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 48px', marginBottom: '32px', ...fade(metricsVisible, 0.1) }}>
+                <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '16px' }}>
+                  <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>
+                    Benchmark
+                  </Mono>
+                  <span style={{ fontSize: '13px', color: 'var(--foreground)' }}>BEIR benchmark suite</span>
+                </div>
+                <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '16px' }}>
+                  <Mono style={{ fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>
+                    Training objective
+                  </Mono>
+                  <span style={{ fontSize: '13px', color: 'var(--foreground)' }}>MultipleNegativesRankingLoss</span>
+                </div>
+              </div>
+            </div>
 
+<Disclosure title="Engineering progression" hint="8 steps, from pretrained model to Rust inference">
           {/* Pipeline */}
           <div ref={pipelineRef} style={{ opacity: pipelineVisible ? 1 : 0, transition: 'opacity 0.6s ease' }}>
-            <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '24px' }}>
-              Engineering progression
-            </Mono>
             <div>
               {PIPELINE.map((step, i) => (
                 <PipelineRow
@@ -334,44 +356,15 @@ export default function MLLab() {
               <div style={{ borderTop: '1px solid var(--border)' }} />
             </div>
           </div>
+</Disclosure>
 
-          {/* Metrics + notes */}
-          <div>
-            {/* Metrics */}
-            <div ref={metricsRef}>
-              <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '24px', ...fade(metricsVisible) }}>
-                Evaluation results
-              </Mono>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1px', background: 'var(--border)', marginBottom: '32px' }}>
-                {METRICS.map(m => (
-                  <MetricCard key={m.label} {...m} active={metricsVisible} />
-                ))}
-              </div>
-              <div style={{ ...fade(metricsVisible, 0.1) }}>
-                <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '16px', marginBottom: '24px' }}>
-                  <Mono style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>
-                    Benchmark
-                  </Mono>
-                  <span style={{ fontSize: '13px', color: 'var(--foreground)' }}>BEIR benchmark suite</span>
-                </div>
-                <div style={{ borderLeft: '1px solid var(--border)', paddingLeft: '16px' }}>
-                  <Mono style={{ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '6px' }}>
-                    Training objective
-                  </Mono>
-                  <span style={{ fontSize: '13px', color: 'var(--foreground)' }}>MultipleNegativesRankingLoss</span>
-                </div>
-              </div>
-            </div>
-
+<Disclosure title="Engineering notes" hint="Fine-tuning, export and inference">
             {/* Engineering notes */}
-            <div ref={notesRef} style={{ marginTop: '40px', ...fade(notesVisible) }}>
-              <Mono style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '20px' }}>
-                Engineering notes
-              </Mono>
+            <div ref={notesRef} style={{ ...fade(notesVisible) }}>
               {[
                 {
                   heading: 'Fine-tuning',
-                  body: 'BAAI/bge-small-en-v1.5 was fine-tuned on GooAQ — a large-scale question-answer dataset derived from Google AutoComplete. MultipleNegativesRankingLoss encourages the model to pull query–answer pairs closer together in embedding space.',
+                  body: 'BAAI/bge-small-en-v1.5 was fine-tuned on GooAQ — a large-scale question-answer dataset derived from Google Autocomplete. MultipleNegativesRankingLoss encourages the model to pull query–answer pairs closer together in embedding space.',
                 },
                 {
                   heading: 'Export & inference',
@@ -381,8 +374,7 @@ export default function MLLab() {
                 <NoteBlock key={heading} heading={heading} body={body} />
               ))}
             </div>
-          </div>
-        </div>
+</Disclosure>
 
       </div>
     </section>
@@ -403,7 +395,7 @@ function NoteBlock({ heading, body }: { heading: string; body: string }) {
         transition: 'background 0.25s ease, padding-left 0.25s ease',
       }}
     >
-      <Mono style={{ fontSize: '10px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '8px' }}>
+      <Mono style={{ fontSize: '12px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--muted-foreground)', display: 'block', marginBottom: '8px' }}>
         {heading}
       </Mono>
       <p style={{ fontSize: '13px', lineHeight: 1.72, color: 'var(--muted-foreground)', margin: 0 }}>

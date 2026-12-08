@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#050505" />
-  <path d="M16 12h10v16.2L40.5 12H53L35.5 31.1 54 52H41.2L26 34.5V52H16V12Z" fill="#F2B84B" />
+  <rect width="64" height="64" rx="17" fill="#D6FF4B" />
+  <!-- A "K" drawn as connected points, like the clusters on the cover -->
+  <path d="M20 14V50M45 14 22 32 45 50" fill="none" stroke="#080808" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#080808">
+    <circle cx="20" cy="14" r="6" />
+    <circle cx="20" cy="50" r="6" />
+    <circle cx="45" cy="14" r="6" />
+    <circle cx="45" cy="50" r="6" />
+  </g>
+  <!-- The highlighted match at the centre -->
+  <circle cx="22" cy="32" r="8.5" fill="#080808" />
+  <circle cx="22" cy="32" r="3.5" fill="#D6FF4B" />
 </svg>
