@@ -206,7 +206,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <FooterLink label="GitHub"   href="https://github.com/KishoreKezz"                       external={true} />
               <FooterLink label="LinkedIn" href="https://www.linkedin.com/in/kishore-v-ml"      external={true} />
-              <FooterLink label="Email"    href="mailto:kish2008.orev@gmail.com"                       external={false} />
+              <FooterLink label="Hugging Face" href="https://huggingface.co/KeZZ08"                  external={true} />
             </div>
 
             {/* Copyright */}
